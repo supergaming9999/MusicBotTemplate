@@ -1,0 +1,61 @@
+const { Message, EmbedBuilder, ApplicationCommandOptionType, ChatInputCommandInteraction } = require("discord.js");
+const MusicBot = require("../../classes/MusicBot");
+const { useQueue } = require("discord-player");
+
+module.exports = {
+    name: "skipto",
+    description: "Skip to a specific song in the queue.",
+    usage: "<song position>",
+    exampleUses: [
+        "skipto 3",
+        "skipto 5"
+    ],
+    priority: 1,
+    options: [
+        {
+            name: "position",
+            description: "The position of the song to skip to in the queue.",
+            type: ApplicationCommandOptionType.Integer,
+            required: true
+        }
+    ],
+    /**
+     * Get arguments for slash command and call run function.
+     * @param {MusicBot} client 
+     * @param {ChatInputCommandInteraction} interaction 
+     */
+    async slash(client, interaction) {
+        const position = interaction.options.getInteger("position", true);
+        await module.exports.run(client, interaction, [position]);
+    },
+    /**
+     * @param {MusicBot} client 
+     * @param {Message} message 
+     * @param {String[]} args 
+     */
+    async run(client, message, args) {
+        if (message.member.voice.channelId !== message.guild.members.me.voice.channelId) {
+            return message.reply("⚠️ You need to be in the same voice channel as me to skip to a song in the queue.");
+        }
+
+        const queue = useQueue(message.guild.id);
+        if (!queue?.tracks?.size) {
+            return message.reply("⚠️ There are no songs in the queue to skip to.");
+        }
+
+        if (args.length === 0 || isNaN(args[0])) {
+            return message.reply(`⚠️ Usage: \`${message.prefix}skipto <song position>\``);
+        }
+
+        const position = parseInt(args[0]) - 2;
+        if (position === -1) {
+            return message.reply("⚠️ You cannot skip to the currently playing song.");
+        }
+        if (position < 0 || position >= queue.tracks.size) {
+            return message.reply("⚠️ The specified position is out of range of the queue.");
+        }
+        const track = queue.tracks.at(position);
+        queue.node.skipTo(track);
+        return message.reply(`⏭️ Skipped to **[${track.title}](${track.url})** in the queue.`);
+    }
+}
