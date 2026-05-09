@@ -24,7 +24,7 @@ module.exports = {
             .setColor(client.config.color)
             .setAuthor({ name: `🎶 Currently ${queue.node.isPaused() ? "Paused" : "Playing"}` })
             .setThumbnail(track.thumbnail)
-            .setDescription(`### **[${track.title}](${track.url})** - ${track.author}${track.playlist ? `\nPlaylist: [${track.playlist.title}](${track.playlist.url})` : ""}\n${queue.node.createProgressBar({ timecodes: true, queue: false })}`)
+            .setDescription(`### **[${track.title}](${track.url})** - ${track.author}${track.playlist ? `\nPlaylist: [${track.playlist.title}](${track.playlist.url})` : ""}${track.bridgedTrack ? `Bridged: [${track.bridgedTrack.title}](${track.bridgedTrack.url}) - ${track.bridgedTrack.author}` : ""}\n${queue.node.createProgressBar({ timecodes: true, queue: false })}`)
             .setFooter({ text: `Requested by ${track.requestedBy.username}`, iconURL: track.requestedBy.displayAvatarURL() });
         return message.reply({ embeds: [embed] });
     }
