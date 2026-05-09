@@ -40,7 +40,7 @@ module.exports = class Util {
 
     /**
      * Converts a duration in milliseconds into a readable string.
-     * Example: 90061000ms => "1 day, 1 hour, 1 minute and 1 second"
+     * Example: 90061000ms => "1 day, 1 hour, 1 minute, 1 second"
      * @param {Number} duration Duration in milliseconds
      * @param {String} separator Text to add in between the time parts
      * @returns {String}

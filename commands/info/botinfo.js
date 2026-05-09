@@ -1,11 +1,15 @@
 const MusicBot = require("../../classes/MusicBot");
 const Util = require("../../classes/Util");
 const { version } = require("../../package.json");
-const { EmbedBuilder, Message } = require("discord.js");
+const { EmbedBuilder, Message, InteractionContextType } = require("discord.js");
 
 module.exports = {
     name: "botinfo",
     description: "Display information about the bot.",
+    contexts: [
+        InteractionContextType.Guild,
+        InteractionContextType.BotDM
+    ],
     /**
      * @param {MusicBot} client 
      * @param {Message} message 
@@ -25,7 +29,7 @@ module.exports = {
                 { name: "Discord.js Version", value: `v${require("discord.js").version}`, inline: true },
                 { name: "Uptime", value: `${Util.toReadableDuration(client.uptime)}`, inline: false },
                 { name: "Servers", value: `${client.guilds.cache.size}`, inline: true },
-                { name: "Commands", value: `${client.commands.filter(c => !c.hide).size}`, inline: true }
+                { name: "Commands", value: `${client.commands.filter(c => !c.devOnly).size}`, inline: true }
             )
             .setFooter({
                 text: `Made by ${developer.tag}`,

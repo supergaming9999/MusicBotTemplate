@@ -1,4 +1,4 @@
-const { Message, EmbedBuilder, ApplicationCommandOptionType, ChatInputCommandInteraction } = require("discord.js");
+const { Message, EmbedBuilder, ApplicationCommandOptionType, ChatInputCommandInteraction, InteractionContextType } = require("discord.js");
 const MusicBot = require("../../classes/MusicBot");
 
 module.exports = {
@@ -9,6 +9,10 @@ module.exports = {
     exampleUses: [
         "help",
         "help play"
+    ],
+    contexts: [
+        InteractionContextType.Guild,
+        InteractionContextType.BotDM
     ],
     options: [
         {

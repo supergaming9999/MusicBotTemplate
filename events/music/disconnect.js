@@ -2,7 +2,7 @@ const { GuildQueue } = require("discord-player");
 const MusicBot = require("../../classes/MusicBot");
 
 /**
- * Runs when the bot is disconnected from a voice channel during an active queue.
+ * Runs when the bot is disconnected from a voice channel.
  * @param {MusicBot} client 
  * @param {GuildQueue} queue 
  */

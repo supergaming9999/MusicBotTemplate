@@ -29,7 +29,7 @@ module.exports = class MusicBot extends Client {
             nodeOptions: {
                 pauseOnEmpty: true, // Pause if the voice channel is empty
                 leaveOnStop: true, // Leave when manually stopped
-                leaveOnStopCooldown: 60_000 * 5, // Time to wait before leaving when the queue is manually stopped (if leaveOnStop is true)
+                leaveOnStopCooldown: 60_000 * 5, // Time in milliseconds to wait before leaving when the queue is manually stopped (if leaveOnStop is true)
                 leaveOnEnd: true, // Leave when the queue ends
                 leaveOnEndCooldown: 60_000 * 5,
                 leaveOnEmpty: false, // Leave if the voice channel is empty
