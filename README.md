@@ -1,6 +1,10 @@
 # MusicBotTemplate
 Discord music bot template using discord-player
 
+# Instructions
+
+Make a copy of the ".env.example" file and name it ".env"
+
 Go to the ".env" file and change the TOKEN to your discord bot's token which you can get at https://discord.com/developers/applications
 
 If you want to register slash commands you need to enter the bot's ID as well in CLIENT_ID

@@ -1,6 +1,6 @@
 {
   "name": "music-bot-template",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Discord music bot template using discord-player",
   "keywords": [
     "discord",
