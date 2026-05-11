@@ -9,8 +9,6 @@ const MusicBot = require("../../classes/MusicBot");
 exports.run = async (client, queue) => {
     if (!queue.options.leaveOnEnd) return;
     try {
-        queue.metadata.channel.send("ℹ️ The queue is empty now. Disconnecting if still empty in 5 minutes.");
-    } catch (error) {
-        console.log("⚠️ Failed to send empty queue message:", error);
-    }
+        await queue.metadata.channel.send("ℹ️ The queue is empty now. Disconnecting if still empty in 5 minutes.");
+    } catch (_) { }
 }

@@ -8,11 +8,11 @@ const { GuildQueue, Track } = require("discord-player");
  * @param {GuildQueue} queue 
  * @param {Track} track 
  */
-exports.run = (client, queue, track) => {
+exports.run = async (client, queue, track) => {
     try {
-        queue.metadata.channel.send({
+        await queue.metadata.channel.send({
             content: `🎶 Now playing: **[${track.title}](<${track.url}>)** - ${track.author}`,
             flags: MessageFlags.SuppressNotifications
         });
-    } catch (error) { }
+    } catch (_) { }
 }

@@ -11,13 +11,13 @@ const { Colors } = require("discord.js");
  * @param {TrackSkipReason} reason
  * @param {String} description
  */
-exports.run = (client, queue, track, reason, description) => {
+exports.run = async (client, queue, track, reason, description) => {
     if (![
         TrackSkipReason.NoStream,
         TrackSkipReason.SEEK_OVER_THRESHOLD
     ].includes(reason)) return;
 
     try {
-        queue.metadata.channel.send(`⏭️ Skipped: **[${track.title}](${track.url})**\n⚠️ Reason: ${description}`);
-    } catch (error) { }
+        await queue.metadata.channel.send(`⏭️ Skipped: **[${track.title}](${track.url})**\n⚠️ Reason: ${description}`);
+    } catch (_) { }
 }

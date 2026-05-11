@@ -8,6 +8,6 @@ const MusicBot = require("../../classes/MusicBot");
  */
 exports.run = async (client, queue) => {
     try {
-        queue.metadata.channel.send(":eject: Disconnected from the voice channel.");
-    } catch (error) { }
+        await queue.metadata.channel.send(":eject: Disconnected from the voice channel.");
+    } catch (_) { }
 }
