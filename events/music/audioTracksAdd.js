@@ -34,13 +34,13 @@ exports.run = async (client, queue, tracks) => {
         );
 
     try {
-        const queueMessage = await queue.metadata.channel.send({
+        var queueMessage = await queue.metadata.channel.send({
             embeds: [updateFooter(embeds, currentPage)],
             components: embeds.length > 1 ? [
                 updateButtons(currentPage, embeds.length)
             ] : []
         });
-    } catch (_) { }
+    } catch (_) { return; }
 
     if (embeds.length > 1) {
         const collector = queueMessage.createMessageComponentCollector({ time: 120_000 });
